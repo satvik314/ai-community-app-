@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const PLACEHOLDER = {
-  news: "Ask about today's news",
-  ai: 'Ask anything. The assistant searches the web first',
-  chat: 'Share what you built, or mention @ai',
-};
-
-export default function Composer({ channel, busy, onSend }) {
+export default function Composer({ id, placeholder, cta = 'Post', busy, onSend }) {
   const [text, setText] = useState('');
   const ref = useRef(null);
 
@@ -26,13 +20,13 @@ export default function Composer({ channel, busy, onSend }) {
 
   return (
     <form className="composer" onSubmit={(e) => { e.preventDefault(); send(); }}>
-      <label htmlFor="say" className="sr">Write a message in {channel.id}</label>
+      <label htmlFor={`say-${id}`} className="sr">Write a message</label>
       <textarea
-        id="say"
+        id={`say-${id}`}
         ref={ref}
         rows={1}
         value={text}
-        placeholder={PLACEHOLDER[channel.kind]}
+        placeholder={placeholder}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -41,7 +35,7 @@ export default function Composer({ channel, busy, onSend }) {
           }
         }}
       />
-      <button className="btn sm" type="submit" disabled={!text.trim() || busy}>{channel.kind === 'chat' ? 'Post' : 'Ask'}</button>
+      <button className="btn sm" type="submit" disabled={!text.trim() || busy}>{cta}</button>
     </form>
   );
 }

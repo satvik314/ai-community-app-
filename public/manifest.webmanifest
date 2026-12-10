@@ -1,0 +1,9 @@
+{
+  "name": "Build Fast with AI",
+  "short_name": "Build Fast",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCFCFD",
+  "theme_color": "#FCFCFD",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
