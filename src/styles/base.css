@@ -1,0 +1,133 @@
+/* dither-v1 base styles for Build Fast with AI. Inlined into every page by scripts/build.py. */
+:root{--blue:#2B50E8;--ink:#0B1533;--muted:#4A5878;--line:#E2E5EB;--page:#FCFCFD;--card:#FFFFFF;
+--grey1:#E6E8ED;--grey2:#D9DCE3;--grey3:#CBCFD9;--yellow:#E8A912;--green:#2F9A6A;--red:#E2553A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page)}
+
+/* page root: every page starts with <div class="bf" data-bf-root>. It answers to its own width. */
+.bf{container-type:inline-size;background:var(--page);color:var(--ink);font-family:Geist,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.bf.fixed{min-height:0;position:relative;overflow:hidden}
+.bf.night{--page:#0B0D12;--card:#11141B;--ink:#F2F4F8;--muted:#9BA4BA;--line:#232733}
+:where(.bf) a{color:var(--ink)}:where(.bf) a:hover{color:var(--blue)}
+.wrapx{max-width:1240px;margin:0 auto;padding:0 40px}
+.sec{margin-top:128px}
+
+/* type */
+.mf{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;text-transform:uppercase}
+.mono{margin:0;font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--muted)}
+.h1{margin:26px 0 0;font-weight:700;font-size:clamp(38px,5.9cqw,84px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+.h2{margin:20px 0 0;font-weight:700;font-size:clamp(34px,4.2cqw,60px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.h3{margin:0;font-weight:700;font-size:30px;line-height:1.08;letter-spacing:-.035em}
+.lede{margin:28px 0 0;max-width:520px;font-size:20px;line-height:1.5;color:var(--muted)}
+.body{margin:12px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}
+
+/* the eyebrow: nine-square mark, then mono caps */
+.eyebrow{margin:0;display:flex;align-items:center;gap:12px;font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.eyebrow svg{width:1.57em;height:1.29em;flex:none;fill:currentColor}
+.eyebrow.white{color:#fff}
+.bf.night .eyebrow{color:#8FA5FF}
+
+/* working logo */
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.logo svg{width:1.37em;height:1.37em;flex:none;fill:var(--blue)}
+.logo.white,.logo.white:hover{color:#fff}.logo.white svg{fill:#fff}
+
+/* the square capital: one per surface, glued to its word */
+.cap{white-space:nowrap}
+.cap svg{display:inline-block;height:.71em;width:.608em;margin:0 .05em 0 .012em;vertical-align:baseline;fill:var(--blue)}
+.cap.white svg{fill:#fff}
+.bf.night .cap svg{fill:#4B6DF7}
+
+/* buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:4px;background:var(--blue);color:#fff;font-family:inherit;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#0B1533;color:#fff}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn.white{background:#fff;color:#0B1533}
+.btn.white:hover{background:#0B1533;color:#fff}
+.link{font-size:17px;font-weight:600;text-underline-offset:6px;padding:12px 0}
+
+/* cards, rows, numbers, state */
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:6px;transition:border-color .2s}
+.card:hover{border-color:var(--ink)}
+.cc{position:absolute;top:0;right:0;width:156px;height:156px}
+.row{transition:background .2s}.row:hover{background:#F3F4F7}
+.stat{flex:1 1 240px;padding:30px 0}
+.statn{font-weight:700;font-size:56px;line-height:1;letter-spacing:-.045em}
+.sq{display:inline-block;flex:none;width:9px;height:9px;background:var(--blue)}
+.sq.done{background:var(--blue)}.sq.now{background:var(--ink)}.sq.next{background:var(--grey3)}
+
+/* pictures */
+canvas[data-bf-dither="statue"],canvas[data-bf-dither="layers"],canvas[data-bf-dither="figure"]{image-rendering:pixelated;opacity:0;transition:opacity .5s}
+canvas[data-bf-ready]{opacity:1}
+.blk{padding:56px 24px 60px 56px}
+.s2box{position:relative;height:436px}.s2{position:absolute;left:50%;top:0;width:640px;margin-left:-320px}
+
+/* hero: text column, picture column, and the squares that gather at the picture's corner */
+.hero{position:relative;display:flex;align-items:center;gap:40px 48px;padding-top:96px}
+.hf{position:absolute;top:0;right:calc(50% - 50cqw);width:66cqw;height:680px;pointer-events:none}
+
+/* one service at a time (data-bf-pick): diagrams stacked in .pf, labels stacked in .pk, state squares in .dots */
+[data-bf-pick] [data-bf-for]{opacity:0;visibility:hidden;transition:opacity .25s}
+[data-bf-on="0"] [data-bf-for="0"],[data-bf-on="1"] [data-bf-for="1"],[data-bf-on="2"] [data-bf-for="2"]{opacity:1;visibility:visible}
+[data-bf-pick] canvas[data-bf-for]:not([data-bf-ready]){opacity:0}
+[data-bf-pick] canvas[data-bf-for][data-bf-ready]{opacity:1;visibility:visible}
+.pf{position:relative;z-index:1}.pf canvas{position:absolute;left:0;top:0;width:100%}
+.pk{display:grid}.pk>*{grid-area:1/1}
+.dots{display:flex}
+.dot{appearance:none;border:0;padding:0;background:none;width:44px;height:44px;margin-right:-22px;position:relative;cursor:pointer}
+.dot::before{content:"";position:absolute;left:0;top:17px;width:10px;height:10px;background:var(--grey3);transition:background .25s}
+[data-bf-on="0"] .dot[data-bf-svc="0"]::before,[data-bf-on="1"] .dot[data-bf-svc="1"]::before,[data-bf-on="2"] .dot[data-bf-svc="2"]::before{background:var(--blue)}
+
+/* photos of people: the photo stays as it was taken, the squares go around it (references/photos-of-people.md) */
+.about{position:relative;display:flex;align-items:center;gap:40px 64px}
+.atext{flex:1 1 0;min-width:0;position:relative;z-index:3}
+.afacts{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:20px 44px;max-width:560px}
+.afacts .statn{font-size:40px}.afacts .mono{margin-top:10px}
+.person{position:relative;flex:0 0 560px;height:600px}
+.person img{display:block;position:absolute;height:auto}
+.person svg,.person canvas{position:absolute;pointer-events:none}
+.person .ph{display:none}
+.p-block .p-blue{position:absolute;left:40px;bottom:80px;width:480px;height:232px;background:#2B50E8}
+.p-block img{left:0;bottom:80px;width:560px}
+.p-block canvas{left:40px;bottom:0;width:480px;height:80px}
+.p-corner img{right:0;top:0;width:480px}
+.p-corner .p-bites{right:0;top:0;fill:var(--page)}
+.p-corner canvas{right:-48px;top:-48px;width:336px;height:288px;z-index:2}
+.p-corners .p-frame{right:0;top:0}
+.p-corners img{right:36px;top:36px;width:456px}
+
+/* narrower than 1240: nothing yet. 1000 and under: the hero stacks and the squares follow the picture. */
+@container (max-width:1000px){
+.hero{flex-direction:column;align-items:stretch;padding-top:56px;gap:52px}
+.figcol{position:relative}
+.hf{top:-52px;width:100cqw;height:500px}
+.s2box{height:218px}.s2{width:320px;margin-left:-160px}
+.about{flex-direction:column-reverse;align-items:stretch;gap:36px}
+.person{flex:none;width:350px;height:420px;margin:0 auto}
+.person .dt{display:none}.person .ph{display:block}
+.p-block .p-blue{left:31px;bottom:60px;width:288px;height:144px}
+.p-block img{left:7px;bottom:60px;width:336px}
+.p-block canvas{left:31px;width:288px;height:60px}
+.p-corner img{width:320px}
+.p-corner canvas{right:-15px;top:-32px;width:224px;height:192px}
+.p-corners img{width:276px}
+}
+/* 1001 to 1280: beside a photo the text column is narrow, so the facts become rows, as on a phone */
+@container (min-width:1001px) and (max-width:1280px){
+.about{gap:40px 48px}
+.afacts{display:block;padding-top:0}
+.afacts>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.afacts .statn{font-size:34px}.afacts .mono{margin:0}
+}
+/* 760 and under: phone */
+@container (max-width:760px){
+.wrapx{padding:0 20px}.navl{display:none!important}.sec{margin-top:84px}
+.hero{padding-top:44px}
+.blk{padding:36px 24px 8px}.cc{width:108px;height:108px}
+.stat{flex:1 1 100%;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0}.stat+.stat{border-top:1px solid var(--line)}.statn{font-size:38px}
+.btn{white-space:normal;text-align:center;line-height:1.2}.btn.nw{white-space:nowrap}
+.logo{font-size:17px}
+.afacts{display:block;padding-top:0}
+.afacts>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.afacts .statn{font-size:34px}.afacts .mono{margin:0}
+}
